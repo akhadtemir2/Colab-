@@ -1,0 +1,181 @@
+[
+    {
+      "manufacturer": "ОЗНА",
+      "country": "Россия",
+      "unit": "ОЗНА-МАССОМЕР",
+      "category": "АГЗУ",
+      "parameters": {
+        "liquid_flow_rate": { "min": 2, "max": 3000, "unit": "t/day" },
+        "gas_flow_rate": { "max": 1500000, "unit": "Nm3/day" },
+        "pressure": { "max": 10, "unit": "MPa" },
+        "temperature_process": { "min": 5, "max": 60, "unit": "C" },
+        "water_cut": { "min": 0, "max": 100, "unit": "%" },
+        "flowmeter_type": ["Coriolis"],
+        "ambient_temperature": { "min": -60, "max": 45, "unit": "C" }
+      }
+    },
+    {
+      "manufacturer": "ОЗНА",
+      "country": "Россия",
+      "unit": "ОЗНА-ИМПУЛЬС 400",
+      "category": "АГЗУ",
+      "parameters": {
+        "liquid_flow_rate": { "min": 2, "max": 400, "unit": "t/day" },
+        "gas_flow_rate": { "max": 40000, "unit": "m3/day" },
+        "pressure": { "max": 4, "unit": "MPa" },
+        "temperature_process": { "min": 5, "max": 60, "unit": "C" },
+        "water_cut": { "min": 0, "max": 100, "unit": "%" },
+        "viscosity": { "max": 120, "unit": "cSt" }
+      }
+    },
+    {
+      "manufacturer": "ОЗНА",
+      "country": "Россия",
+      "unit": "ОЗНА-ИМПУЛЬС 750",
+      "category": "АГЗУ",
+      "parameters": {
+        "liquid_flow_rate": { "min": 10, "max": 750, "unit": "t/day" },
+        "gas_flow_rate": { "max": 75000, "unit": "m3/day" },
+        "pressure": { "max": 4, "unit": "MPa" },
+        "temperature_process": { "min": 5, "max": 60, "unit": "C" },
+        "water_cut": { "min": 0, "max": 100, "unit": "%" },
+        "viscosity": { "max": 120, "unit": "cSt" }
+      }
+    },
+    {
+      "manufacturer": "ОЗНА",
+      "country": "Россия",
+      "unit": "ОЗНА-ИМПУЛЬС 1500",
+      "category": "АГЗУ",
+      "parameters": {
+        "liquid_flow_rate": { "min": 10, "max": 1500, "unit": "t/day" },
+        "gas_flow_rate": { "max": 150000, "unit": "m3/day" },
+        "pressure": { "max": 4, "unit": "MPa" },
+        "temperature_process": { "min": 5, "max": 60, "unit": "C" },
+        "water_cut": { "min": 0, "max": 100, "unit": "%" },
+        "viscosity": { "max": 120, "unit": "cSt" }
+      }
+    },
+    {
+      "manufacturer": "ОЗНА",
+      "country": "Россия",
+      "unit": "ОЗНА-Vx",
+      "category": "Многофазная АГЗУ",
+      "parameters": {
+        "pressure": { "max": 34.5, "unit": "MPa" },
+        "temperature_process": { "min": -40, "max": 121, "unit": "C" },
+        "viscosity": { "max": 2000, "unit": "cP" },
+        "flowmeter_type": ["Multiphase Vx"],
+        "ambient_temperature": { "min": -60, "max": 85, "unit": "C" }
+      }
+    },
+    {
+      "manufacturer": "ОЗНА",
+      "country": "Россия",
+      "unit": "ОЗНА-Малогабаритная",
+      "category": "АГЗУ",
+      "parameters": {
+        "pressure": { "max": 6.3, "unit": "MPa" },
+        "temperature_process": { "min": 5, "max": 70, "unit": "C" },
+        "water_cut": { "min": 0, "max": 100, "unit": "%" },
+        "gas_factor": { "value": 125, "unit": "Nm3/t" },
+        "explosion_protection": "Exd"
+      }
+    },
+    {
+      "manufacturer": "ОЗНА",
+      "country": "Россия",
+      "unit": "ОЗНА-Тест-сепаратор",
+      "category": "АГЗУ",
+      "parameters": {
+        "gas_factor": { "min": 500, "max": 1000, "unit": "Nm3/t" },
+        "explosion_protection": "Exd"
+      }
+    },
+    {
+      "manufacturer": "ОЗНА",
+      "country": "Россия",
+      "unit": "Трубопоршневая УПУ",
+      "category": "Калибровка",
+      "parameters": {
+        "measurement_error": { "min": 0.05, "max": 0.1, "unit": "%" }
+      }
+    },
+    {
+      "manufacturer": "ОЗНА",
+      "country": "Россия",
+      "unit": "ОЗНА-Агидель",
+      "category": "Калибровка",
+      "parameters": {
+        "measurement_error": { "min": 0.15, "max": 0.25, "unit": "%" }
+      }
+    },
+    {
+      "manufacturer": "Oil and Gas Systems",
+      "country": "Россия",
+      "unit": "LACT System",
+      "category": "АГЗУ",
+      "parameters": {
+        "liquid_flow_rate": { "min": 400, "max": 12700, "unit": "m3/h" },
+        "pressure": {
+          "ansi_classes": {
+            "150": { "min": 0.3, "max": 2.0 },
+            "300": { "max": 5.1 },
+            "600": { "max": 10.2 }
+          },
+          "unit": "MPa"
+        },
+        "flowmeter_type": ["Coriolis", "Ultrasonic"]
+      }
+    },
+    {
+      "manufacturer": "Oil and Gas Systems",
+      "country": "Россия",
+      "unit": "SGCQQMS",
+      "category": "Gas Measurement System",
+      "parameters": {
+        "liquid_flow_rate": { "min": 400, "max": 8000, "unit": "m3/h" },
+        "pressure": { "max": 5.1, "unit": "MPa" }
+      }
+    },
+    {
+      "manufacturer": "Oil and Gas Systems",
+      "country": "Россия",
+      "unit": "GQQMS",
+      "category": "Gas Measurement System",
+      "parameters": {
+        "gas_flow_rate": { "min": 20800, "max": 2640000, "unit": "m3/h" }
+      }
+    },
+    {
+      "manufacturer": "Oil and Gas Systems",
+      "country": "Россия",
+      "unit": "Pipe Prover SNGB",
+      "category": "Calibration System",
+      "parameters": {
+        "measurement_error": { "min": 0.05, "max": 0.1, "unit": "%" },
+        "temperature_process": { "min": -20, "max": 90, "unit": "C" },
+        "ambient_temperature": { "min": -60, "max": 50, "unit": "C" },
+        "viscosity": { "min": 4, "max": 200, "unit": "cSt" }
+      }
+    },
+    {
+      "manufacturer": "Oil and Gas Systems",
+      "country": "Россия",
+      "unit": "SmartMix",
+      "category": "Water Content System",
+      "parameters": {
+        "water_cut": { "min": 0, "max": 100, "unit": "%" }
+      }
+    },
+    {
+      "manufacturer": "Oil and Gas Systems",
+      "country": "Россия",
+      "unit": "Compact Prover",
+      "category": "Calibration System",
+      "parameters": {
+        "measurement_error": { "min": 0.05, "max": 0.08, "unit": "%" }
+      }
+    }
+  ]
+  

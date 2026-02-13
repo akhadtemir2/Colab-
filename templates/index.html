@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>АГЗУ Конфигуратор</title>
+    <title>АГЗУ Каталог</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -11,306 +11,203 @@
     <div class="container">
         
         <header>
-            <h1>АГЗУ КОНФИГУРАТОР</h1>
-            <p>Онлайн подбор установок автоматизированного группового замера</p>
+            <h1>АГЗУ КАТАЛОГ</h1>
+            <p>Просмотр установок автоматизированного группового замера и их параметров</p>
         </header>
 
-        <div class="form-section">
-            <h2>Параметры скважины</h2>
-            
-            <div class="param">
-                <label>
-                    <span class="label-text">Расход по жидкости</span>
-                    <span class="value" id="val-liq">750</span>
-                    <span class="unit">т/сут</span>
-                </label>
-                <input type="range" id="flow-liq" min="2" max="3000" value="750" 
-                       oninput="updateValue('val-liq', this.value)">
-                <div class="range-labels">
-                    <span>2</span>
-                    <span>3000</span>
+        <div class="catalog-layout">
+            <section class="list-section">
+                <h2>Список установок</h2>
+                <div id="agzu-list" class="agzu-list">
+                    <div class="placeholder">Загрузка данных...</div>
                 </div>
-            </div>
+            </section>
 
-            <div class="param">
-                <label>
-                    <span class="label-text">Расход по газу</span>
-                    <span class="value" id="val-gas">50000</span>
-                    <span class="unit">м³/сут</span>
-                </label>
-                <input type="range" id="flow-gas" min="0" max="1500000" step="10000" value="50000" 
-                       oninput="updateValue('val-gas', this.value)">
-                <div class="range-labels">
-                    <span>0</span>
-                    <span>1 500 000</span>
+            <section class="details-section" id="details-section">
+                <h2>Параметры установки</h2>
+                <div id="agzu-details" class="agzu-details">
+                    <p class="details-placeholder">
+                        Выберите установку слева, чтобы посмотреть подробные характеристики.
+                    </p>
                 </div>
-            </div>
-
-            <div class="param">
-                <label>
-                    <span class="label-text">Рабочее давление</span>
-                    <span class="value" id="val-press">4.0</span>
-                    <span class="unit">МПа</span>
-                </label>
-                <input type="range" id="pressure" min="0.3" max="34.5" step="0.1" value="4.0" 
-                       oninput="updateValue('val-press', parseFloat(this.value).toFixed(1))">
-                <div class="range-labels">
-                    <span>0.3</span>
-                    <span>34.5</span>
-                </div>
-            </div>
-
-            <div class="param">
-                <label>
-                    <span class="label-text">Температура среды</span>
-                    <span class="value" id="val-temp">30</span>
-                    <span class="unit">°C</span>
-                </label>
-                <input type="range" id="temperature" min="-40" max="121" value="30" 
-                       oninput="updateValue('val-temp', this.value)">
-                <div class="range-labels">
-                    <span>-40</span>
-                    <span>+121</span>
-                </div>
-            </div>
-
-            <div class="param">
-                <label>
-                    <span class="label-text">Обводнённость</span>
-                    <span class="value" id="val-water">60</span>
-                    <span class="unit">%</span>
-                </label>
-                <input type="range" id="water" min="0" max="100" value="60" 
-                       oninput="updateValue('val-water', this.value)">
-                <div class="range-labels">
-                    <span>0</span>
-                    <span>100</span>
-                </div>
-            </div>
-
-            <div class="param">
-                <label>
-                    <span class="label-text">Вязкость жидкости</span>
-                    <span class="value" id="val-visc">40</span>
-                    <span class="unit">сСт</span>
-                </label>
-                <input type="range" id="viscosity" min="1" max="2000" value="40" 
-                       oninput="updateValue('val-visc', this.value)">
-                <div class="range-labels">
-                    <span>1</span>
-                    <span>2000</span>
-                </div>
-            </div>
-
-            <button class="btn" onclick="searchModels()">
-                <span>ПОДОБРАТЬ УСТАНОВКУ</span>
-            </button>
+            </section>
         </div>
-
-        <div class="results-section" id="results" style="display: none;">
-            <h2>Результаты подбора</h2>
-            
-            <div id="ozna-results" style="display: none;">
-                <div class="manufacturer-header ozna">
-                    <h3>ОЗНА (Россия)</h3>
-                    <span class="badge" id="ozna-count">0 моделей</span>
-                </div>
-                <div id="ozna-list" class="model-list"></div>
-            </div>
-
-            <div id="ogs-results" style="display: none;">
-                <div class="manufacturer-header ogs">
-                    <h3>Oil & Gas Systems (Россия)</h3>
-                    <span class="badge" id="ogs-count">0 моделей</span>
-                </div>
-                <div id="ogs-list" class="model-list"></div>
-            </div>
-
-            <div id="no-results" style="display: none;">
-                <div class="no-results-box">
-                    <h3>⚠ Подходящие модели не найдены</h3>
-                    <p>По заданным параметрам совместимые установки отсутствуют.</p>
-                    <p>Попробуйте изменить параметры поиска.</p>
-                </div>
-            </div>
-        </div>
-
     </div>
 
     <script>
-        
-        function updateValue(id, value) {
-            document.getElementById(id).textContent = value;
+        const PARAM_LABELS = {
+            liquid_flow_rate: "Расход по жидкости",
+            gas_flow_rate: "Расход по газу",
+            pressure: "Давление",
+            temperature_process: "Температура процесса",
+            water_cut: "Обводнённость",
+            viscosity: "Вязкость",
+            ambient_temperature: "Температура окружающей среды",
+            gas_factor: "Газовый фактор",
+            explosion_protection: "Взрывозащита",
+            measurement_error: "Погрешность измерения",
+            flowmeter_type: "Тип расходомеров"
+        };
+
+        function fetchAgzuList() {
+            fetch("/api/agzu")
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        renderError(data.error);
+                    } else {
+                        renderAgzuList(data);
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    renderError("Не удалось загрузить данные. Проверьте работу сервера.");
+                });
         }
 
-      
-        function searchModels() {
-            const btn = document.querySelector('.btn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<span>ПОИСК...</span>';
-            btn.disabled = true;
-
-            const params = {
-                flow_liquid: parseFloat(document.getElementById('flow-liq').value),
-                flow_gas: parseFloat(document.getElementById('flow-gas').value),
-                pressure: parseFloat(document.getElementById('pressure').value),
-                temperature: parseFloat(document.getElementById('temperature').value),
-                water_content: parseFloat(document.getElementById('water').value),
-                viscosity: parseFloat(document.getElementById('viscosity').value)
-            };
-
-           
-            fetch('/api/search', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(params)
-            })
-            .then(response => response.json())
-            .then(data => {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-                
-                if (data.error) {
-                    alert('Ошибка: ' + data.error);
-                } else {
-                    displayResults(data);
-                }
-            })
-            .catch(error => {
-                console.error('Ошибка:', error);
-                alert('Ошибка при поиске моделей. Проверьте подключение к базе данных.');
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            });
+        function renderError(message) {
+            const list = document.getElementById("agzu-list");
+            list.innerHTML = "";
+            const div = document.createElement("div");
+            div.className = "error-box";
+            div.textContent = message;
+            list.appendChild(div);
         }
 
-    
-        function displayResults(models) {
-            const resultsDiv = document.getElementById('results');
-            const oznaList = document.getElementById('ozna-list');
-            const ogsList = document.getElementById('ogs-list');
-            const noResults = document.getElementById('no-results');
-            const oznaResults = document.getElementById('ozna-results');
-            const ogsResults = document.getElementById('ogs-results');
+        function renderAgzuList(items) {
+            const list = document.getElementById("agzu-list");
+            list.innerHTML = "";
 
-         
-            oznaList.innerHTML = '';
-            ogsList.innerHTML = '';
-
-            if (models.length === 0) {
-                noResults.style.display = 'block';
-                oznaResults.style.display = 'none';
-                ogsResults.style.display = 'none';
-                resultsDiv.style.display = 'block';
-                resultsDiv.scrollIntoView({ behavior: 'smooth' });
+            if (!items || items.length === 0) {
+                const div = document.createElement("div");
+                div.className = "placeholder";
+                div.textContent = "Данные по установкам отсутствуют.";
+                list.appendChild(div);
                 return;
             }
 
-            noResults.style.display = 'none';
-
-         
-            const oznaModels = models.filter(m => m.manufacturer === 'ОЗНА');
-            const ogsModels = models.filter(m => m.manufacturer === 'OGS');
-
-        
-            if (oznaModels.length > 0) {
-                oznaResults.style.display = 'block';
-                document.getElementById('ozna-count').textContent = 
-                    oznaModels.length + ' ' + (oznaModels.length === 1 ? 'модель' : 'моделей');
-                
-                oznaModels.forEach(model => {
-                    const div = document.createElement('div');
-                    div.className = 'model-card';
-                    div.innerHTML = `
-                        <div class="model-header">
-                            <h4>${model.model_name}</h4>
-                            <span class="status-badge ok">✓ Совместим</span>
-                        </div>
-                        <div class="model-params">
-                            <div class="param-row">
-                                <span class="param-label">Расход жидкости:</span>
-                                <span class="param-value">${formatRange(model.flow_liquid_min, model.flow_liquid_max, model.flow_liquid_unit)}</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">Расход газа:</span>
-                                <span class="param-value">${formatRange(model.flow_gas_min, model.flow_gas_max, model.flow_gas_unit)}</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">Давление:</span>
-                                <span class="param-value">${formatRange(model.pressure_min, model.pressure_max, 'МПа')}</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">Температура:</span>
-                                <span class="param-value">${formatRange(model.temp_min, model.temp_max, '°C')}</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">Тип расходомеров:</span>
-                                <span class="param-value">${model.flowmeter_type || '—'}</span>
-                            </div>
-                        </div>
-                    `;
-                    oznaList.appendChild(div);
-                });
-            } else {
-                oznaResults.style.display = 'none';
-            }
-
-           
-            if (ogsModels.length > 0) {
-                ogsResults.style.display = 'block';
-                document.getElementById('ogs-count').textContent = 
-                    ogsModels.length + ' ' + (ogsModels.length === 1 ? 'модель' : 'моделей');
-                
-                ogsModels.forEach(model => {
-                    const div = document.createElement('div');
-                    div.className = 'model-card';
-                    div.innerHTML = `
-                        <div class="model-header">
-                            <h4>${model.model_name}</h4>
-                            <span class="status-badge ok">✓ Совместим</span>
-                        </div>
-                        <div class="model-params">
-                            <div class="param-row">
-                                <span class="param-label">Расход жидкости:</span>
-                                <span class="param-value">${formatRange(model.flow_liquid_min, model.flow_liquid_max, model.flow_liquid_unit)}</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">Расход газа:</span>
-                                <span class="param-value">${formatRange(model.flow_gas_min, model.flow_gas_max, model.flow_gas_unit)}</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">Давление:</span>
-                                <span class="param-value">${formatRange(model.pressure_min, model.pressure_max, 'МПа')}</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">Температура:</span>
-                                <span class="param-value">${formatRange(model.temp_min, model.temp_max, '°C')}</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">Тип расходомеров:</span>
-                                <span class="param-value">${model.flowmeter_type || '—'}</span>
-                            </div>
-                        </div>
-                    `;
-                    ogsList.appendChild(div);
-                });
-            } else {
-                ogsResults.style.display = 'none';
-            }
-
-            resultsDiv.style.display = 'block';
-            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+            items.forEach((item, index) => {
+                const el = document.createElement("button");
+                el.type = "button";
+                el.className = "agzu-item";
+                el.innerHTML = `
+                    <div class="agzu-item-title">${item.unit || "Без названия"}</div>
+                    <div class="agzu-item-meta">
+                        <span>${item.manufacturer || ""}</span>
+                        ${item.country ? `<span class="dot"></span><span>${item.country}</span>` : ""}
+                        ${item.category ? `<span class="dot"></span><span>${item.category}</span>` : ""}
+                    </div>
+                `;
+                el.addEventListener("click", () => showDetails(item, index));
+                list.appendChild(el);
+            });
         }
 
-       
-        function formatRange(min, max, unit) {
-            if (min === null && max === null) return '—';
-            if (min === null) return `до ${max} ${unit || ''}`;
-            if (max === null) return `от ${min} ${unit || ''}`;
-            return `${min} — ${max} ${unit || ''}`;
+        function showDetails(item, index) {
+            const details = document.getElementById("agzu-details");
+            details.innerHTML = "";
+
+            const header = document.createElement("div");
+            header.className = "details-header";
+            header.innerHTML = `
+                <h3>${item.unit || "Без названия"}</h3>
+                <p class="details-subtitle">
+                    ${item.manufacturer || ""}${item.country ? " · " + item.country : ""}${item.category ? " · " + item.category : ""}
+                </p>
+            `;
+
+            const paramsBlock = document.createElement("div");
+            paramsBlock.className = "params-block";
+
+            const params = item.parameters || {};
+            const keys = Object.keys(params);
+
+            if (keys.length === 0) {
+                const empty = document.createElement("p");
+                empty.className = "details-placeholder";
+                empty.textContent = "Подробные параметры для этой установки не указаны.";
+                paramsBlock.appendChild(empty);
+            } else {
+                keys.forEach((key) => {
+                    const value = params[key];
+                    const row = document.createElement("div");
+                    row.className = "param-row";
+
+                    const label = document.createElement("div");
+                    label.className = "param-label";
+                    label.textContent = PARAM_LABELS[key] || key;
+
+                    const val = document.createElement("div");
+                    val.className = "param-value";
+                    val.textContent = formatParamValue(key, value);
+
+                    row.appendChild(label);
+                    row.appendChild(val);
+                    paramsBlock.appendChild(row);
+                });
+            }
+
+            details.appendChild(header);
+            details.appendChild(paramsBlock);
+
+            const section = document.getElementById("details-section");
+            section.scrollIntoView({ behavior: "smooth" });
+
+            document.querySelectorAll(".agzu-item").forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
         }
+
+        function formatParamValue(key, value) {
+            if (Array.isArray(value)) {
+                return value.join(", ");
+            }
+
+            if (value && typeof value === "object") {
+                if (key === "pressure" && value.ansi_classes) {
+                    const unit = value.unit || "";
+                    const classes = value.ansi_classes;
+                    const parts = [];
+                    Object.keys(classes).forEach(cls => {
+                        const v = classes[cls];
+                        if (v.min != null && v.max != null) {
+                            parts.push(`${cls}: ${v.min}–${v.max} ${unit}`);
+                        } else if (v.min != null) {
+                            parts.push(`${cls}: от ${v.min} ${unit}`);
+                        } else if (v.max != null) {
+                            parts.push(`${cls}: до ${v.max} ${unit}`);
+                        }
+                    });
+                    return parts.join("; ");
+                }
+
+                const hasMin = value.min != null;
+                const hasMax = value.max != null;
+                const hasValue = value.value != null;
+                const unit = value.unit || "";
+
+                if (hasMin && hasMax) {
+                    return `${value.min}–${value.max} ${unit}`.trim();
+                }
+                if (hasMin && !hasMax) {
+                    return `от ${value.min} ${unit}`.trim();
+                }
+                if (!hasMin && hasMax) {
+                    return `до ${value.max} ${unit}`.trim();
+                }
+                if (hasValue) {
+                    return `${value.value} ${unit}`.trim();
+                }
+            }
+
+            return String(value);
+        }
+
+        document.addEventListener("DOMContentLoaded", fetchAgzuList);
     </script>
 
 </body>
